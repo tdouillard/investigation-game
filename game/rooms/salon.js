@@ -33,6 +33,17 @@
   const dc = [1.3, .575, 2.67], hand = (ang, len) => [dc[0] + Math.sin(ang) * len, dc[1] + .005, dc[2] + Math.cos(ang) * len];
   const deg = d => d * Math.PI / 180;
   const pend = [{ t: "line", n: [0, 1], a: [1.3, .52, 2.12], b: [1.3, .52, 1.0], c: "#d9b35a", w: 1.8 }, { t: "face", n: [0, 1], pts: circ(1.3, .521, .9, .1, "xz", 12), c: "#e0b84a" }];
+  // red satin ribbon: wrapped round the rod, a taut band to the case side, and a small bow with two tails
+  const RY = .535, rb = (pts, c, k) => ({ t: "face", n: [0, 1], pts: pts.map(([x, z]) => [x, RY, z]), c, k: k || 0, x: `stroke="#5a0808" stroke-width=".4"` });
+  const loop = (cx, cz, r) => ({ t: "face", n: [0, 1], pts: circ(cx, RY, cz, r, "xz", 14), c: "#d61f1a", k: .5, x: `stroke="#5a0808" stroke-width=".4"` });
+  const ribbon = [
+    { t: "ring", x: 1.3, y: .52, z: 1.5, r: .05, c: "#d61f1a", w: 3, k: .4 },
+    rb([[1.3, 1.56], [1.2, 1.6], [1.2, 1.57], [1.3, 1.5]], "#d61f1a", .5),
+    loop(1.15, 1.7, .07), loop(1.25, 1.7, .07),
+    { t: "face", n: [0, 1], pts: circ(1.19, RY, 1.6, .035, "xz", 10), c: "#8a0e0e", k: .6 },
+    rb([[1.17, 1.58], [1.21, 1.58], [1.17, 1.33], [1.13, 1.35]], "#d61f1a", .6),
+    rb([[1.21, 1.58], [1.25, 1.58], [1.26, 1.36], [1.22, 1.34]], "#b01a16", .6),
+  ].map(p => Object.assign(p, { if: "!finale" }));
   const clockParts = [
     box(1, 0, .6, .5, 2.4, "#5a3420"), box(.95, 0, .7, .56, .54, "#6b4028", 2.4), box(.92, 0, .76, .6, .06, "#3a2010", 2.94),
     { t: "face", n: [0, 1], pts: [[1.13, .505, .55], [1.47, .505, .55], [1.47, .505, 2.22], [1.13, .505, 2.22]], c: "#1c120b" },
@@ -43,8 +54,7 @@
     { t: "line", n: [0, 1], a: dc, b: hand(deg(310), .13), c: "#111", w: 2.4, k: .2, if: "finale" },
     { t: "line", n: [0, 1], a: dc, b: hand(deg(120), .19), c: "#111", w: 1.6, k: .2, if: "finale" },
     { t: "group", x: 1.3, y: .52, z: 1, parts: pend, if: "!finale" },
-    { t: "line", n: [0, 1], a: [1.3, .53, 1.5], b: [1.135, .53, 1.66], c: "#ff2418", w: 2.8, k: .3, if: "!finale" },
-    { t: "dots", cx: 1.3, cy: .25, pts: [[1.3, .54, 1.5, "#ff2418", 2.6], [1.15, .54, 1.66, "#ff2418", 2]], if: "!finale" },
+    ...ribbon,
     { t: "group", cls: "swing", pivot: [1.3, .52, 2.12], x: 1.3, y: .52, z: 1, parts: pend, if: "finale" },
   ];
 

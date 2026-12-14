@@ -12,8 +12,13 @@
     prints.push({ t: "dots", cx: cx, cy: cy, pts: [[cx + ux * .05, cy + uy * .05, .015, "#ffffff", 1.3]], cls: "wet" });
   });
   const pans = [3.7, 4.25, 5.1].map((x, i) => [{ t: "line", n: [0, 1], a: [x, .22, 2.0], b: [x + .12, .22, 1.62], c: "#3a2a1a", w: 1.2 }, { t: "cyl", x, y: .22, r: [.17, .14, .2][i], h: .18, z: 1.38, c: "#b87333", top: "#7a4a22" }, { t: "line", n: [0, 1], a: [x + .05, .3, 1.56], b: [x + .14, .32, 1.62], c: "#8a5a2a", w: 2 }]).flat();
+  // faience plates standing in the rack, facing the room: cream rim, blue band, cream well, blue centre motif
   const plates = [];
-  [1.35, 1.92, 2.5].forEach((z, r) => { for (let i = 0; i < 6; i++) { const y = 3.2 + i * .36; plates.push([.3, y, z, "#f2efe6", 5.2], [.31, y, z, (i + r) % 2 ? "#3a6a9a" : "#5a8ac0", 3]); } });
+  [1.44, 2.02, 2.59].forEach((z, r) => { for (let i = 0; i < 5; i++) {
+    const y = 3.35 + i * .4, blue = (i + r) % 2 ? "#3a6a9a" : "#5a8ac0";
+    const disc = (rad, c) => ({ t: "face", n: [1, 0], pts: circ(.31, y, z, rad, "yz", 18), c });
+    plates.push(disc(.15, "#cbc3ae"), disc(.145, "#f4f0e6"), disc(.12, blue), disc(.1, "#f4f0e6"), disc(.045, blue));
+  } });
   ROOMS.cuisine = {
     name: "La Cuisine", wall: "lime", wc: "#d9cdb4", mc: "#b8a888", floor: "tomettes", fl: ["#a4502e", "#95472a"], amb: "#ffb060", sound: "cuisine",
     exits: [{ x: .8, y: 1.7, dir: "w", door: "door_salon" }, { x: .8, y: 7.4, dir: "w", door: "door_cave" }],
@@ -86,7 +91,7 @@
         parts: [box(0, 3, .7, 2.2, 1.0, "#6b4a2c"), box(0, 3, .74, 2.2, .05, "#7a5636", 1.0),
           { t: "face", n: [1, 0], pts: [[.71, 3.1, .1], [.71, 4.05, .1], [.71, 4.05, .85], [.71, 3.1, .85]], c: "#5e4026" }, { t: "face", n: [1, 0], pts: [[.71, 4.15, .1], [.71, 5.1, .1], [.71, 5.1, .85], [.71, 4.15, .85]], c: "#5e4026" },
           box(0, 3, .28, 2.2, 2.0, "#5e4026", 1.05, { k: -.5 }), ...[1.25, 1.83, 2.4].map(z => box(0, 3, .34, 2.2, .04, "#7a5636", z, { k: -.4 })), box(0, 3, .36, 2.2, .08, "#5e4026", 2.98, { k: -.3 }),
-          { t: "dots", cx: -2, cy: 4.1, pts: plates },
+          ...plates,
           box(.33, 3.6, .35, .25, .2, "#b3201a", 1.05, { top: "#2a1410", k: 1 }),
           { t: "face", pts: [[.33, 3.6, 1.252], [.68, 3.6, 1.252], [.68, 3.85, 1.252], [.33, 3.85, 1.252]], c: "none", x: `stroke="#e8c050" stroke-width="1.4"`, k: 1.1 },
           box(.3, 3.6, .04, .25, .24, "#c42a20", 1.25, { k: .9 }),

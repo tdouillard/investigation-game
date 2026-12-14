@@ -306,12 +306,25 @@ function personSvg(o) {
   t += `<path d="M-2.4,-49 L2.4,-49 L2.6,-44.4 Q0,-43.6 -2.6,-44.4Z" fill="${sk2}"/>`;
   if (f("tie") || f("stripes")) t += P2("M-3.6,-46.2 L-1.8,-43.4 L0,-45.4 L1.8,-43.4 L3.6,-46.2 L2.4,-47 L0,-45.8 L-2.4,-47Z", "#f6f3ec", OL);
   if (f("pearls")) for (let i = 0; i <= 8; i++) { const x = -4 + i, y = -45.4 + (1 - (x / 4) ** 2) * 2; t += `<circle cx="${x}" cy="${n1(y)}" r=".68" fill="#fbf8f0" stroke="#cfc8bc" stroke-width=".2"/>`; }
-  if (f("scarf")) { // long red scarf: wrap, one end down the front, one over the shoulder
-    t += P2("M-4.6,-44 L-8,-45.2 L-10.4,-34 L-7.6,-33.4Z", "#a8130f", OL);
-    t += P2("M-5.6,-47 Q0,-43.6 5.6,-47 L6,-43.4 Q0,-39.6 -6,-43.4Z", "#d61f1a", OL) + `<path d="M-4,-44.2 Q0,-41.6 4,-44.2" fill="none" stroke="#ff6a5a" stroke-width=".6"/>`;
-    const fy = o.seated ? -2 : -12, end = `M1.4,-43 L5,-43.2 L5.8,${fy} L2,${fy}Z`;
-    t += P2(end, "#cc1c17", OL) + SH(end) + [-34, -26, -18].filter(y => !o.seated || y < -4).map(y => `<path d="M1.7,${y} L5.4,${y}" stroke="#ff7060" stroke-width=".8"/>`).join("");
-    for (let x = 2.3; x < 5.8; x += .8) t += `<path d="M${x},${fy} l.1,2.2" stroke="#cc1c17" stroke-width=".55"/>`;
+  if (f("scarf")) { // long knitted red scarf: wrapped round the neck, a knot at the front, two tails with fringe
+    const fy = o.seated ? -2 : -12, RD = "#c81a1a", RDD = "#7e0d0d", RDL = "#ff6a5a";
+    // tail over the left shoulder, behind the wrap
+    const back = "M-7.2,-45.6 Q-10.8,-41 -10.4,-33.4 L-7.4,-32.8 Q-7.8,-40.4 -4.4,-43.4Z";
+    t += P2(back, RDD, OL) + SH(back) + `<path d="M-9.2,-33.4 l-.5,1.8 M-8.2,-33.2 l-.2,1.8 M-7.6,-33.2 l.2,1.6" stroke="${RDD}" stroke-width=".5"/>`;
+    // wrap round the neck: a band that dips under the chin
+    t += P2("M-6.8,-47.6 Q0,-44.2 6.8,-47.6 L6.6,-43.2 Q0,-40.6 -6.6,-43.2Z", RD, OL);
+    t += `<path d="M-5.4,-46 Q0,-43 5.4,-46" fill="none" stroke="${RDL}" stroke-width=".6" opacity=".7"/><path d="M-6,-44.4 Q0,-41.8 6,-44.4" fill="none" stroke="${RDD}" stroke-width=".6"/>`;
+    // knot, slightly off-centre
+    t += `<ellipse cx="-1.4" cy="-42.6" rx="2.5" ry="2" fill="${RD}" ${OL}/><ellipse cx="-1.4" cy="-42.6" rx="2.5" ry="2" fill="url(#pHd)"/>`;
+    // short tail, left of the front
+    const t2 = `M-4.4,-42 Q-1.4,-40.6 .4,-41.6 L.6,${fy - 10} Q-1.6,${fy - 11.4} -3.8,${fy - 9.6} Q-4.9,-30 -4.4,-42Z`;
+    t += P2(t2, RDD, OL) + SH(t2);
+    // long tail hanging from the knot down the front, with a fringed hem
+    const t1 = `M-.2,-41.2 L4.8,-42.6 Q5.6,${fy - 6} 6,${fy} Q4.4,${fy + 1.4} 2.8,${fy + .2} Q1.9,${fy + 1.2} .9,${fy - .2} Q.1,${fy - 6} -.2,-41.2Z`;
+    t += P2(t1, RD, OL) + SH(t1);
+    t += `<path d="M2.7,-40.6 Q3.1,${fy - 8} 3,${fy - 1}" fill="none" stroke="${RDL}" stroke-width=".7" stroke-opacity=".6"/>`;
+    t += [-37, -31, -25, -19].filter(y => y < fy - 3).map(y => `<path d="M1.2,${y} L4.8,${y + .4}" stroke="${RDD}" stroke-width=".55" opacity=".7"/>`).join("");
+    for (const x of [1.4, 2.8, 4.2]) t += `<path d="M${x},${fy + .6} l-.3,1.9" stroke="${RDD}" stroke-width=".6"/>`;
   }
   // head
   const head = `<ellipse cx="0" cy="-53.6" rx="6.9" ry="7.5" fill="${skin}" ${OL}/>`;
