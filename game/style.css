@@ -97,7 +97,7 @@ button{font-family:inherit}
   .noteb{left:auto;right:calc(8px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));bottom:auto}
   .room{top:calc(14px + var(--btn) + env(safe-area-inset-top))}
   .inv{flex-direction:row;top:auto;transform:translateX(-50%);left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom))}
-  #app{--slot:clamp(48px,calc((100cqw - 90px)/6.6),80px)}
+  #app{--slot:clamp(56px,calc((100cqw - 90px)/6.6),96px);--btn:clamp(56px,calc(var(--slot) * .8),76px)}
   .nav{bottom:auto;top:50%;transform:translateY(-50%)}
   .nav.l{left:calc(8px + env(safe-area-inset-left))}.nav.r{right:calc(8px + env(safe-area-inset-right))}
   .toast{bottom:calc(var(--slot) + 30px + env(safe-area-inset-bottom))}
