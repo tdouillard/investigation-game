@@ -15,7 +15,7 @@ const STORY = {
     howto: [
       ["👆", "Touchez les objets pour les examiner."],
       ["🎒", "Touchez un objet de l'inventaire pour le prendre en main, puis touchez le décor pour l'utiliser."],
-      ["🗺", "Le plan vous mène d'une pièce à l'autre."],
+      ["📐", "Le plan vous mène d'une pièce à l'autre."],
       ["📓", "Le carnet garde vos notes ; c'est là que vous inscrirez les trois mots. 💡 pour un indice."],
     ],
     go: "Partir pour Kerdaniel",

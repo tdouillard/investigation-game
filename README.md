@@ -6,9 +6,20 @@ An isometric detective game for phones, tablets and desktops. Written in plain H
 
 ![Title screen](screenshots/title.jpeg)
 
+*Title screen: pick the language, then read the introduction.*
+
 ![Living room](screenshots/living-room.jpeg)
 
+*The living room. Touch objects to examine them, turn the room with the arrows, and use the map (📐) to change rooms.*
+
 ![Settings menu](screenshots/settings.jpeg)
+
+*The ⚙ settings: language, jazz music with a volume slider, house sounds, and replay or restart.*
+
+## Devices
+
+- **Desktop:** the game fills the browser window, and the scene scales to fit. A ⛶ button in the left column switches to the browser's fullscreen mode.
+- **Phones and tablets:** the game fills the screen. Landscape is recommended; phones in portrait see a "turn your phone" prompt.
 
 ## Features
 

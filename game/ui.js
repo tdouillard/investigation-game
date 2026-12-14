@@ -171,7 +171,7 @@ function checkWord(i) {
   if (all) {
     setFlag("solved"); save(); AUDIO.chime(7);
     if (G.cur === "salon") { closeM(); setTimeout(() => { if (G.cur === "salon" && !flag("finale")) travel("salon"); }, 2600); return; }
-    setTimeout(() => toast(T("🗺 ✦ Tout le monde vous attend au salon."), 4500), 6200);
+    setTimeout(() => toast(T("📐 ✦ Tout le monde vous attend au salon."), 4500), 6200);
   }
   openNotes();
 }
@@ -184,7 +184,7 @@ function openMap() {
     const r = ROOMS[k], locked = r.lock && !flag(r.lock), star = k === "salon" && flag("solved") && !flag("finale");
     return `<button class="cell${k === G.cur ? " here" : ""}${locked ? " off" : ""}${star ? " star" : ""}" onclick="travel('${k}')">${label}${locked ? " 🔒" : ""}${star ? " ✦" : ""}${k === G.cur ? `<small>${T("vous êtes ici")}</small>` : ""}</button>`;
   };
-  showCard({ title: "🗺 Plan du manoir", cls: "mapcard", text: "Touchez une pièce pour vous y rendre.", body: `<div class="map">${cell("bureau", T("Bureau"))}${cell()}${cell("salon", T("Salon"))}${cell("cuisine", T("Cuisine"))}${cell()}${cell("cave", `${T("Cave")} <small>${T("(sous-sol)")}</small>`)}</div>`, noFocus: true });
+  showCard({ title: "📐 Plan du manoir", cls: "mapcard", text: "Touchez une pièce pour vous y rendre.", body: `<div class="map">${cell("bureau", T("Bureau"))}${cell()}${cell("salon", T("Salon"))}${cell("cuisine", T("Cuisine"))}${cell()}${cell("cave", `${T("Cave")} <small>${T("(sous-sol)")}</small>`)}</div>`, noFocus: true });
 }
 
 // ---------------- settings ----------------
@@ -228,7 +228,7 @@ function applyStatic() {
   $("fsb").hidden = !document.fullscreenEnabled;
   $("title").setAttribute("aria-label", T("Introduction"));
   $("rotatet").textContent = T("Tournez votre téléphone");
-  $("caption").textContent = T("Neige rouge sur Kerdaniel · 🗺 change de pièce · touchez les objets");
+  $("caption").textContent = T("Neige rouge sur Kerdaniel · 📐 change de pièce · touchez les objets");
 }
 function restart(b) {
   if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = T("Effacer toute la progression ? Touchez encore pour confirmer."); return; }
