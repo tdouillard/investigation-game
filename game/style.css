@@ -77,6 +77,10 @@ button{font-family:inherit}
 .fsb{left:calc(8px + env(safe-area-inset-left))}
 .mapb{left:calc(8px + env(safe-area-inset-left));top:calc(16px + var(--btn) + env(safe-area-inset-top))}
 .noteb{left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom))}
+/* the notebook is where the game is finished: a bigger, gold-ringed button that gently glows */
+.noteb{width:calc(var(--btn) * 1.5);height:calc(var(--btn) * 1.5);font-size:calc(var(--btn) * .78);border:2px solid var(--gold);animation:notepulse 2.4s ease-in-out infinite}
+@keyframes notepulse{0%,100%{box-shadow:0 0 6px #d9b35a88}50%{box-shadow:0 0 18px #ffd27aee}}
+@media (prefers-reduced-motion:reduce){.noteb{animation:none}}
 .famb{left:calc(8px + env(safe-area-inset-left));top:calc(24px + 2 * var(--btn) + env(safe-area-inset-top))}
 .nav{bottom:calc(8px + env(safe-area-inset-bottom));font:calc(var(--btn) * .75)/1 var(--type);color:var(--ui);padding-bottom:.12em}
 .nav.l{left:calc(var(--btn) + 18px + env(safe-area-inset-left))}
@@ -109,6 +113,12 @@ button{font-family:inherit}
 .card{width:min(100%,clamp(330px,58cqw,640px));max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(var(--paper),#d6c8a6);color:var(--ink);padding:clamp(14px,2.4cqmin,28px) clamp(16px,3cqmin,34px);border-radius:6px;box-shadow:0 10px 40px #000;font-size:clamp(15px,1.5cqmax,21px);line-height:1.5;animation:cardin .2s ease-out}
 @keyframes cardin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card.wide{width:min(100%,clamp(340px,72cqw,780px))}
+/* the investigation notebook: much larger than other cards, text scales with it */
+.card.notebook{width:min(100%,clamp(360px,94cqw,1400px));max-height:100%;font-size:clamp(17px,2.1cqmax,30px);padding:clamp(20px,3.6cqmin,46px) clamp(22px,4.4cqmin,56px)}
+.card.notebook h4{font-size:1.25em}
+.card.notebook .word{padding:.7em .9em}
+.card.notebook .word input{font-size:1.05em;min-height:56px}
+.card.notebook button{min-height:56px;font-size:1.05em}
 .card h4{margin:0 0 .5em;font:bold 1.15em var(--serif)}
 .card h5{margin:1em 0 .3em;font:bold .9em var(--type);letter-spacing:.1em;text-transform:uppercase}
 .card .big{font-size:3em;text-align:center;line-height:1.1;margin:.1em 0}
