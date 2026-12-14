@@ -184,6 +184,7 @@ addTr([
   ["🎷 Musique jazz : activée", "🎷 Jazz music: on", "🎷 Jazzmusik: an"],
   ["🎷 Musique jazz : désactivée", "🎷 Jazz music: off", "🎷 Jazzmusik: aus"],
   ["🔈 Volume de la musique", "🔈 Music volume", "🔈 Musiklautstärke"],
+  ["Plein écran", "Fullscreen", "Vollbild"],
   ["🔊 Bruits de la maison : activés", "🔊 House sounds: on", "🔊 Hausgeräusche: an"],
   ["🔇 Bruits de la maison : désactivés", "🔇 House sounds: off", "🔇 Hausgeräusche: aus"],
   ["📜 Revoir l'introduction", "📜 Replay the introduction", "📜 Einleitung noch einmal ansehen"],

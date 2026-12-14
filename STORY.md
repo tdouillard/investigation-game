@@ -1,6 +1,6 @@
 # STORY.md: « Neige rouge sur Kerdaniel »
 
-Story and room spec for the iso-diorama investigation game (see `mockups/iso-diorama/index.html`).
+Story and room spec for the isometric investigation game.
 All in-game text is in French. Notes to the builder are in English.
 
 **Conventions used in this file**

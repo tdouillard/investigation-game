@@ -212,6 +212,11 @@ function setLang(l) {
   LANG = G.lang = l; save(); applyStatic(); render();
   if ($("title").classList.contains("on")) showTitle(); else openSettings();
 }
+// Desktop fullscreen toggle (the browser only allows it from a click, which this button is).
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => { });
+}
 // Texts that live in index.html
 function applyStatic() {
   document.documentElement.lang = LANG;
@@ -219,6 +224,8 @@ function applyStatic() {
   $("scene").setAttribute("aria-label", T("Pièce du manoir"));
   const set = (sel, label, title) => { const b = document.querySelector(sel); b.setAttribute("aria-label", T(label)); b.title = T(title || label); };
   set(".gear", "Réglages"); set(".mapb", "Plan du manoir", "Plan"); set(".famb", "Les habitants du manoir"); set(".noteb", "Carnet d'enquête", "Carnet");
+  set(".fsb", "Plein écran");
+  $("fsb").hidden = !document.fullscreenEnabled;
   $("title").setAttribute("aria-label", T("Introduction"));
   $("rotatet").textContent = T("Tournez votre téléphone");
   $("caption").textContent = T("Neige rouge sur Kerdaniel · 🗺 change de pièce · touchez les objets");

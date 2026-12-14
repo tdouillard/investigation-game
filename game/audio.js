@@ -140,8 +140,6 @@ const AUDIO = (() => {
     wind: () => make(8, (d, sr, n) => { brown(d, n, .01); for (let i = 0; i < n; i++) d[i] *= .55 + .45 * Math.sin(i / n * Math.PI * 2 * 2) * Math.sin(i / n * Math.PI * 2); }),
     draught: () => make(6, (d, sr, n) => { let a = 0, b = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a = a * .9 + w * .1; b = w - a; d[i] = b * .5 * (.6 + .4 * Math.sin(i / n * Math.PI * 2 * 3)); } }),
     drip: () => make(5.5, (d, sr, n) => { [1.2, 4.1].forEach(t0 => { const s = Math.floor(t0 * sr); let ph = 0; for (let j = 0; j < sr * .12; j++) { const f = 1400 - 700 * j / (sr * .12); ph += 2 * Math.PI * f / sr; d[s + j] += Math.sin(ph) * Math.exp(-j / (sr * .03)) * .8; } }); }),
-    hum: () => make(2, (d, sr, n) => { for (let i = 0; i < n; i++) d[i] = .5 * Math.sin(2 * Math.PI * 100 * i / sr) + .3 * Math.sin(2 * Math.PI * 50 * i / sr); }),
-    tick: () => make(3, (d, sr, n) => { [.4, 1.3, 1.9, 2.6].forEach(t0 => { const s = Math.floor(t0 * sr); for (let j = 0; j < sr * .008; j++) d[s + j] += (Math.random() * 2 - 1) * (1 - j / (sr * .008)) * .7; }); }),
   };
   // Levels are deliberately low: room sounds sit under the music and should only be felt, not heard.
   const SETS = {

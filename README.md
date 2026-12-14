@@ -60,9 +60,6 @@ game/                 the game itself (this folder is published)
 scripts/              checks (translations)
 screenshots/          screenshots used in this README
 STORY.md              story and specification (cast, rooms, clues, progression, finale)
-HANDOVER-*.md         briefs the game was built from
-mockups/              early visual prototypes
-report-screenshots/   screenshots of the first build (French)
 ```
 
 ## Deployment

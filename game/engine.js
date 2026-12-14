@@ -1,4 +1,4 @@
-// engine.js — isometric cut-away diorama renderer (from mockups/iso-diorama).
+// engine.js — isometric cut-away diorama renderer.
 // World: 8 × 8 grid, x west→east, y north→south, z up. N wall y=0, W wall x=0.
 "use strict";
 const S = 8, TW = 34, TH = 17, ZH = 34, H = 4.4, OX = 422, OY = 100;
