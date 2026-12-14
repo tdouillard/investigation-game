@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Affaire du Colis Scellé</title>
+<style>
+:root{--night:#0f0e0c;--paper:#ece2cb;--paper2:#d6c8a6;--ink:#2a2219;--faded:#6b5d4a;--red:#9b1c1c;--gold:#c9a44c;--ok:#3f6b3a;
+--type:"Courier New",Courier,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2e2920 0%,var(--night) 65%);color:var(--paper);font-family:var(--serif)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid #3a342a;font-family:var(--type);font-size:13px;letter-spacing:1px;color:var(--paper2)}
+header .title{color:var(--gold);text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 250px;gap:22px;max-width:1100px;margin:22px auto;padding:0 16px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.paper{background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--ink);padding:28px 32px;border-radius:2px;box-shadow:0 12px 34px rgba(0,0,0,.65),inset 0 0 70px rgba(120,90,40,.28);position:relative}
+.fade{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:var(--type);font-size:30px;margin:6px 0 14px;letter-spacing:1px}
+h2{font-family:var(--type);font-size:21px;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px}
+.kicker{font-family:var(--type);font-size:12px;color:var(--faded);letter-spacing:1px;text-transform:uppercase}
+p{line-height:1.6;font-size:16.5px}
+em.quote{display:block;border-left:3px solid var(--red);padding-left:12px;margin:12px 0;color:#3d3125}
+.stamp{position:absolute;top:22px;right:26px;border:3px solid var(--red);color:var(--red);font-family:var(--type);font-weight:bold;padding:4px 10px;transform:rotate(8deg);opacity:.75;letter-spacing:2px;text-transform:uppercase}
+.btn{font-family:var(--type);font-size:15px;background:var(--ink);color:var(--paper);border:none;padding:10px 18px;cursor:pointer;letter-spacing:1px;margin:6px 6px 0 0;border-radius:2px;transition:.15s}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px dashed var(--faded)}
+.btn.ghost:hover{background:rgba(0,0,0,.08)}
+.btn.used{opacity:.55}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input.answer{font-family:var(--type);font-size:18px;padding:9px 12px;border:none;border-bottom:2px solid var(--ink);background:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:3px;width:230px}
+.feedback{font-family:var(--type);min-height:22px;margin-top:8px;font-size:14px}
+.feedback.bad{color:var(--red)} .feedback.good{color:var(--ok)}
+.detail{margin-top:16px;padding:16px;background:rgba(255,255,255,.28);border:1px solid rgba(0,0,0,.12)}
+.hints{font-size:14.5px;color:#4a3d2c;font-style:italic}
+.telegram{font-family:var(--type);background:#f4ecd2;border:1px solid #b9a77f;padding:14px 18px;font-size:19px;letter-spacing:3px;word-spacing:8px;line-height:1.8}
+.decoder{font-family:var(--type);overflow-x:auto;margin-top:10px}
+.decoder table{border-collapse:collapse;font-size:14px}
+.decoder td{border:1px solid #b9a77f;width:24px;text-align:center;padding:3px 0}
+.decoder tr:first-child td{background:#e3d6b4}
+.decoder tr:last-child td{color:var(--red);font-weight:bold}
+.wit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.card{background:#f4ecd2;border:1px solid #b9a77f;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card .face{font-size:34px} .card b{font-family:var(--type)} .card p{margin:0;font-size:15px;flex:1}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;min-height:58px;margin:10px 0}
+.tile,.slot{width:46px;height:52px;display:grid;place-items:center;font-family:var(--type);font-size:26px;font-weight:bold}
+.tile{background:#f7e9b9;border:1px solid #8c7440;box-shadow:0 3px 0 #8c7440;cursor:pointer;color:var(--ink)}
+.tile.locked{background:#d7e6c9;cursor:default}
+.slot{border:2px dashed var(--faded)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.postits{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.postit{background:#f3e27a;color:#3a3010;padding:12px;font-family:var(--type);box-shadow:2px 4px 8px rgba(0,0,0,.3);transform:rotate(-1.2deg)}
+.postit:nth-child(even){transform:rotate(1.4deg)}
+.postit .code{font-size:24px;letter-spacing:8px;font-weight:bold}
+.safe{display:inline-block;background:#2b2b2e;padding:16px;border-radius:8px;box-shadow:inset 0 0 20px #000;margin-top:6px}
+.safe .screen{background:#10200f;color:#7dff7a;font-family:var(--type);font-size:28px;letter-spacing:12px;text-align:center;padding:6px;margin-bottom:10px}
+.safe .keys{display:grid;grid-template-columns:repeat(3,52px);gap:6px}
+.safe button{height:44px;font-family:var(--type);font-size:18px;background:#55555b;color:#eee;border:none;border-radius:4px;cursor:pointer}
+.safe button:hover{background:#77777f}
+.letter-wrap{position:relative;padding:22px;background:#efe4c7;border:1px solid #b9a77f;touch-action:none;cursor:crosshair;user-select:none}
+.letter-layer{white-space:pre-wrap;font-size:16.5px;line-height:1.75;margin:0;font-family:var(--serif);color:#3a2f22}
+.lens-layer{position:absolute;inset:0;padding:22px;background:#fbf6e8;clip-path:circle(0 at 0 0);pointer-events:none}
+.lens-layer .mk{color:var(--red);text-shadow:0 0 2px rgba(200,0,0,.5)}
+.ring{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border:5px solid #6b4f2a;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #2a2219,0 6px 16px rgba(0,0,0,.35);display:none}
+aside .carnet{background:linear-gradient(160deg,#3b2a1d,#24190f);border-radius:4px;padding:18px;box-shadow:0 10px 26px rgba(0,0,0,.6);position:sticky;top:16px}
+aside h3{font-family:var(--type);color:var(--gold);margin:0 0 12px;letter-spacing:2px;font-size:15px;text-transform:uppercase}
+.word{font-family:var(--type);font-size:14px;letter-spacing:1px;white-space:nowrap;overflow:hidden;padding:8px 10px;background:rgba(255,255,255,.06);margin-bottom:6px;border-left:3px solid #5c4a34}
+.word.on{border-left-color:var(--gold);color:var(--gold)}
+aside ul{padding-left:18px;margin:12px 0 0;font-size:13.5px;color:var(--paper2);line-height:1.5}
+.reveal{text-align:center}
+.reveal .big{font-family:var(--type);font-size:clamp(28px,6vw,52px);color:var(--red);letter-spacing:6px;margin:10px 0;opacity:0;animation:fade 1s forwards}
+</style>
+</head>
+<body>
+<header><span class="title">🕵️ Brigade Criminelle · Dossier 1412</span><span id="clock">⏱ 00:00</span></header>
+<main>
+  <section id="stage"></section>
+  <aside><div class="carnet">
+    <h3>Carnet d'enquête</h3>
+    <div id="words"></div>
+    <ul id="clues"></ul>
+  </div></aside>
+</main>
+
+<script>
+/* ===================== À PERSONNALISER ===================== */
+const CONFIG = {
+  // Les 3 mots du thème du cadeau, dans l'ordre de découverte. Accents acceptés.
+  words: ["Décoration", "Charlotte", "Marché de noël"],
+  // Heure de la pendule = décalage du code César (entre 1 et 11).
+  shift: 7,
+};
+/* =========================================================== */
+
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+const W = CONFIG.words.map(w => w.trim().toUpperCase());
+const state = { found: [null, null, null], clues: [], hints: {}, start: Date.now() };
+const stage = document.getElementById("stage");
+const ROMAN = ["I", "II", "III"];
+
+setInterval(() => {
+  const s = Math.floor((Date.now() - state.start) / 1000);
+  document.getElementById("clock").textContent = `⏱ ${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}, 1000);
+
+function updateCarnet() {
+  document.getElementById("words").innerHTML = state.found.map((w, i) =>
+    `<div class="word ${w ? "on" : ""}">${ROMAN[i]}. ${w || [...W[i]].map(c => c === " " ? "&nbsp;" : "_").join("")}</div>`).join("");
+  document.getElementById("clues").innerHTML = state.clues.map(c => `<li>${c}</li>`).join("");
+}
+function addClue(c) { if (!state.clues.includes(c)) { state.clues.push(c); updateCarnet(); } }
+function show(html) { stage.innerHTML = `<div class="paper fade">${html}</div>`; window.scrollTo({ top: 0, behavior: "smooth" }); }
+function hintBlock(key) { return `<button class="btn ghost" onclick="hint('${key}')">💡 Indice</button><div class="hints" id="h-${key}"></div>`; }
+function hint(key) {
+  const list = HINTS[key](); const n = state.hints[key] = Math.min((state.hints[key] || 0) + 1, list.length);
+  document.getElementById("h-" + key).innerHTML = list.slice(0, n).map(h => `<p>— ${h}</p>`).join("");
+}
+function check(inputId, fbId, idx, onWin) {
+  const v = document.getElementById(inputId).value, fb = document.getElementById(fbId);
+  if (norm(v) === norm(W[idx])) { state.found[idx] = W[idx]; updateCarnet(); onWin(); }
+  else { fb.className = "feedback bad"; fb.textContent = "Non… ce n'est pas le bon mot. Regardez de plus près."; }
+}
+function answerBox(idx) {
+  return `<div class="row" style="margin-top:12px"><input class="answer" id="ans${idx}" placeholder="Mot n°${idx + 1}"
+    onkeydown="if(event.key==='Enter')document.getElementById('go${idx}').click()">
+    <button class="btn" id="go${idx}" onclick="WIN[${idx}]()">Consigner au dossier</button></div><div class="feedback" id="fb${idx}"></div>`;
+}
+
+const HINTS = {
+  s1: () => ["La pendule ne s'est pas arrêtée par hasard. Son heure est un nombre…",
+             "Chaque lettre du télégramme a été décalée dans l'alphabet. Réglez le décodeur sur l'heure de la pendule.",
+             `Avec un décalage de ${CONFIG.shift}, le « ${caesar("A")} » du télégramme redevient un « A ».`],
+  s2: () => ["Un seul témoin ment. Supposez tour à tour que chacun ment, et regardez si le reste tient debout.",
+             "Si la comtesse ou le neveu mentait, combien de menteurs y aurait-il ?",
+             "Le majordome ne peut pas être à la fois à la cave et dans l'escalier du grenier."],
+  s2b: () => ["Les lettres forment le deuxième mot. Pensez au thème d'un cadeau…",
+              `Le mot commence par « ${W[1][0]} ». (Cliquez sur une lettre posée pour la retirer.)`],
+  s3: () => ["Le post-it « rien n'est juste » vous dit quels chiffres éliminer d'office.",
+             "Le 2 est le seul chiffre de 6-8-2 qui peut être juste : il est donc à la 3e place.",
+             "Le code est 0 – 4 – 2."],
+  s3b: () => ["Le notaire écrivait certaines lettres à l'encre rouge. Elle ne se voit qu'à la loupe.",
+              `Promenez la loupe sur toute la lettre, dans l'ordre de lecture : ${norm(W[2]).length} lettres sont marquées.`,
+              `Le dernier indice compte ${W[2].split(/\s+/).length} mot(s) — regardez la forme dans votre carnet.`],
+};
+
+/* ---------------- INTRO ---------------- */
+function intro() {
+  show(`<div class="stamp">Confidentiel</div>
+  <div class="kicker">Préfecture de police — Brigade criminelle</div>
+  <h1>L'Affaire du Colis Scellé</h1>
+  <p>Manoir de Kerdaniel, Finistère. Une nuit de brume comme seule la côte bretonne sait en fabriquer.</p>
+  <p>Il y a trois jours, un colis <strong>à votre nom</strong> a été confié à Maître Lucien Ravel, notaire de la famille.
+  Ce matin, Ravel a disparu. Le colis aussi. Il ne reste dans la maison que quatre témoins nerveux, une pendule arrêtée et un coffre-fort fermé.</p>
+  <em class="quote">« Les petites cellules grises, mon ami. Il n'y a que cela qui compte. »</em>
+  <p>Votre mission, Inspecteur : retrouver les <strong>trois mots</strong> que Ravel a cachés dans le manoir.
+  Ensemble, ils révèlent ce que contient le colis.</p>
+  <p class="kicker">Durée estimée : 5 à 10 minutes. Le carnet d'enquête, à droite, garde vos découvertes.</p>
+  <button class="btn" onclick="scene1()">Ouvrir le dossier ▸</button>`);
+}
+
+/* ---------------- SCÈNE 1 : LE BUREAU ---------------- */
+const caesar = t => [...t].map(c => /[A-Z]/.test(c) ? String.fromCharCode((c.charCodeAt(0) - 65 + CONFIG.shift) % 26 + 65) : c).join("");
+function clockSvg() {
+  const a = CONFIG.shift * 30 * Math.PI / 180, x = 60 + 28 * Math.sin(a), y = 60 - 28 * Math.cos(a);
+  const ticks = [...Array(12)].map((_, i) => { const t = i * Math.PI / 6;
+    return `<line x1="${60 + 44 * Math.sin(t)}" y1="${60 - 44 * Math.cos(t)}" x2="${60 + 50 * Math.sin(t)}" y2="${60 - 50 * Math.cos(t)}" stroke="#2a2219" stroke-width="3"/>`; }).join("");
+  return `<svg width="130" height="130" viewBox="0 0 120 120" style="float:right;margin:0 0 8px 12px"><circle cx="60" cy="60" r="55" fill="#f6efd9" stroke="#6b4f2a" stroke-width="6"/>${ticks}
+  <line x1="60" y1="60" x2="${x}" y2="${y}" stroke="#2a2219" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="60" y2="16" stroke="#2a2219" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#9b1c1c"/></svg>`;
+}
+const S1 = {
+  pendule: () => { addClue(`La pendule du bureau est arrêtée sur ${CONFIG.shift} h pile.`);
+    return `${clockSvg()}<p>La pendule murale s'est arrêtée net. Quelqu'un a bloqué le balancier avec une allumette.
+    Sur le verre, gravé à la pointe d'un couteau : <em>« Décale-toi d'autant d'heures que moi. »</em></p>`; },
+  corbeille: () => { addClue("Billet de train Quimper–Paris, jamais composté.");
+    return `<p>Un billet de train Quimper–Paris au nom de Ravel, départ 6 h 12. <strong>Jamais composté.</strong>
+    Le notaire n'a donc pas fui… ou il voulait qu'on le croie.</p>`; },
+  telegramme: () => { addClue("Un télégramme chiffré, posé sous le sous-main.");
+    let rows = "", rows2 = "";
+    for (let i = 0; i < 26; i++) rows += `<td>${String.fromCharCode(65 + i)}</td>`;
+    return `<p>Sous le sous-main, un télégramme. Le texte n'a aucun sens… en apparence.</p>
+    <div class="telegram">${caesar("LE PREMIER MOT EST " + norm(W[0]))} STOP</div>
+    <p class="kicker" style="margin-top:12px">Décodeur de Ravel — décalage : <strong id="k">0</strong></p>
+    <input type="range" min="0" max="25" value="0" style="width:100%" oninput="decode(this.value)">
+    <div class="decoder"><table><tr>${rows}</tr><tr id="plain"></tr></table></div>
+    <p class="kicker">Ligne du haut : lettre du télégramme. Ligne rouge : lettre en clair.</p>${answerBox(0)}`; },
+};
+function decode(k) {
+  document.getElementById("k").textContent = k;
+  let r = ""; for (let i = 0; i < 26; i++) r += `<td>${String.fromCharCode((i - k + 26) % 26 + 65)}</td>`;
+  document.getElementById("plain").innerHTML = r;
+}
+function examine(key, btn) {
+  btn.classList.add("used");
+  document.getElementById("detail").innerHTML = S1[key]();
+  if (key === "telegramme") decode(0);
+}
+function scene1() {
+  show(`<div class="kicker">Scène 1 / 3</div><h2>Le bureau du notaire</h2>
+  <p>Odeur de tabac froid et de cire. Les tiroirs ont été fouillés à la hâte, mais quelqu'un a oublié trois choses.</p>
+  <div class="row"><button class="btn" onclick="examine('pendule',this)">🕰 La pendule</button>
+  <button class="btn" onclick="examine('corbeille',this)">🗑 La corbeille</button>
+  <button class="btn" onclick="examine('telegramme',this)">✉️ Le sous-main</button></div>
+  <div class="detail" id="detail"><p class="kicker">Examinez les objets de la pièce.</p></div>${hintBlock("s1")}`);
+}
+
+/* ---------------- SCÈNE 2 : LE SALON ---------------- */
+const WITNESSES = [
+  { id: "maj", face: "🤵", name: "Firmin, le majordome", says: "« À 22 h, j'étais à la cave avec Mme Le Goff, la cuisinière, pour choisir le vin du dîner. »" },
+  { id: "cui", face: "👩‍🍳", name: "Mme Le Goff, la cuisinière", says: "« Je n'ai pas quitté ma cuisine de toute la soirée. Ni à 22 h, ni après. »" },
+  { id: "nev", face: "🎩", name: "Arthur, le neveu", says: "« À 22 h, j'ai croisé Firmin dans l'escalier du grenier. Il avait l'air pressé. »" },
+  { id: "com", face: "👒", name: "La comtesse de Kerdaniel", says: "« Mon neveu ne ment jamais. Ce qu'il dit est vrai, je m'en porte garante. »" },
+];
+const ACCUSE = {
+  cui: "Si la cuisinière mentait, le majordome et le neveu diraient vrai tous les deux… mais Firmin ne peut pas être à la fois à la cave et au grenier à 22 h.",
+  nev: "Si le neveu mentait, la comtesse, qui le couvre, mentirait aussi. Cela fait deux menteurs : un de trop.",
+  com: "Si la comtesse mentait, c'est que le neveu ment aussi. Deux menteurs : impossible.",
+};
+function scene2() {
+  addClue("Mot I confirmé. Direction le salon.");
+  show(`<div class="kicker">Scène 2 / 3</div><h2>Le salon aux portraits</h2>
+  <p>Les quatre occupants du manoir attendent, chacun dans son fauteuil, sous l'œil des ancêtres peints. Le feu crépite. Personne ne parle.</p>
+  <p><strong>Une certitude :</strong> un seul d'entre eux ment. Les trois autres disent la stricte vérité.</p>
+  <div class="wit">${WITNESSES.map(w => `<div class="card"><div class="face">${w.face}</div><b>${w.name}</b><p>${w.says}</p>
+  <button class="btn" onclick="accuse('${w.id}')">Accuser</button></div>`).join("")}</div>
+  <div class="feedback" id="fbAcc"></div>${hintBlock("s2")}<div id="tilesZone"></div>`);
+}
+function accuse(id) {
+  const fb = document.getElementById("fbAcc");
+  if (id !== "maj") { fb.className = "feedback bad"; fb.textContent = "Objection ! " + ACCUSE[id]; return; }
+  addClue("Firmin a menti : il n'était pas à la cave.");
+  fb.className = "feedback good"; fb.textContent = "Firmin pâlit. « Bon… je n'étais pas à la cave. »";
+  document.querySelectorAll(".card .btn").forEach(b => b.disabled = true);
+  document.getElementById("tilesZone").innerHTML = `<div class="detail fade">
+  <p><em>« Le coupable n'est jamais le majordome », disait-on. Ce soir, si.</em> Firmin vide ses poches sur le guéridon :
+  des lettres en bois, arrachées à un vieux jeu. « Maître Ravel m'a demandé de les garder. Je n'ai jamais compris ce qu'elles disaient. »</p>
+  <p class="kicker">Remettez les lettres dans l'ordre :</p>
+  <div class="tiles" id="slots"></div><div class="tiles" id="pool"></div>
+  <div class="feedback" id="fbT"></div>${hintBlock("s2b")}</div>`;
+  setupTiles();
+}
+let tiles = [], slots = [];
+function setupTiles() {
+  const letters = [...W[1]]; let sh;
+  do { sh = [...letters].sort(() => Math.random() - .5); } while (sh.join("") === letters.join("") && new Set(letters).size > 1);
+  tiles = sh.map((ch, id) => ({ id, ch, locked: false })); slots = Array(letters.length).fill(null); renderTiles();
+}
+function renderTiles() {
+  document.getElementById("slots").innerHTML = slots.map((id, i) => id === null ? `<div class="slot"></div>` :
+    `<div class="tile ${tiles[id].locked ? "locked" : ""}" onclick="unplace(${i})">${tiles[id].ch}</div>`).join("");
+  document.getElementById("pool").innerHTML = tiles.filter(t => !slots.includes(t.id))
+    .map(t => `<div class="tile" onclick="place(${t.id})">${t.ch}</div>`).join("");
+}
+function place(id) {
+  const i = slots.indexOf(null); if (i < 0) return; slots[i] = id; renderTiles();
+  if (!slots.includes(null)) {
+    const word = slots.map(s => tiles[s].ch).join(""), fb = document.getElementById("fbT");
+    if (norm(word) === norm(W[1])) {
+      state.found[1] = W[1]; updateCarnet();
+      fb.className = "feedback good"; fb.textContent = `« ${W[1]} »… Firmin murmure : « La clé du coffre est dans l'étude. »`;
+      document.getElementById("pool").innerHTML = `<button class="btn" onclick="scene3()">Monter à l'étude ▸</button>`;
+      document.querySelectorAll("#slots .tile").forEach(t => t.onclick = null);
+    } else { fb.className = "feedback bad"; fb.textContent = "Ce mot ne veut rien dire. Encore un effort."; document.getElementById("slots").classList.add("shake");
+      setTimeout(() => document.getElementById("slots").classList.remove("shake"), 400); }
+  }
+}
+function unplace(i) { if (slots[i] === null || tiles[slots[i]].locked || state.found[1]) return; slots[i] = null; renderTiles(); }
+const origHint = hint;
+hint = function (key) {
+  origHint(key);
+  if (key === "s2b" && state.hints.s2b >= 2 && !state.found[1]) {
+    slots = slots.map(s => (s !== null && !tiles[s].locked) ? null : s);
+    const t = tiles.find(t => t.ch === W[1][0]); if (!t.locked) { t.locked = true; slots[0] = t.id; } renderTiles();
+  }
+};
+
+/* ---------------- SCÈNE 3 : L'ÉTUDE ---------------- */
+let code = "";
+function scene3() {
+  addClue("Le majordome cachait le mot II. Le coffre est à l'étude.");
+  code = "";
+  show(`<div class="kicker">Scène 3 / 3</div><h2>L'étude, sous les combles</h2>
+  <p>Une lucarne, une table couverte de dossiers, et derrière un tableau de marine, un coffre-fort à trois chiffres.
+  Sur le mur, Ravel a collé cinq post-it. Une vieille manie de notaire : ne jamais écrire un code en entier.</p>
+  <div class="postits">
+    <div class="postit"><div class="code">682</div>Un chiffre est juste et bien placé.</div>
+    <div class="postit"><div class="code">614</div>Un chiffre est juste mais mal placé.</div>
+    <div class="postit"><div class="code">206</div>Deux chiffres sont justes mais mal placés.</div>
+    <div class="postit"><div class="code">738</div>Rien n'est juste.</div>
+    <div class="postit"><div class="code">380</div>Un chiffre est juste mais mal placé.</div>
+  </div>
+  <div class="safe"><div class="screen" id="screen">_ _ _</div><div class="keys">
+  ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="key(${n})">${n}</button>`).join("")}
+  <button onclick="key('C')">⌫</button><button onclick="key(0)">0</button><button onclick="key('C')">C</button></div></div>
+  <div class="feedback" id="fbSafe"></div>${hintBlock("s3")}<div id="letterZone"></div>`);
+}
+function key(k) {
+  const scr = document.getElementById("screen"), fb = document.getElementById("fbSafe");
+  if (k === "C") code = ""; else if (code.length < 3) code += k;
+  scr.textContent = (code + "___").slice(0, 3).split("").join(" ");
+  if (code.length < 3) return;
+  if (code === "042") {
+    fb.className = "feedback good"; fb.textContent = "Clac. La porte du coffre s'ouvre en grinçant.";
+    addClue("Coffre ouvert : 0-4-2."); openLetter();
+  } else { fb.className = "feedback bad"; fb.textContent = "Bip. Code refusé."; code = "";
+    setTimeout(() => { if (scr) scr.textContent = "_ _ _"; }, 500); }
+}
+const LETTER_BASE = `Kerdaniel, le soir du 15.
+
+Cher Inspecteur,
+
+Si vous lisez ces lignes, c'est que vous avez déjoué la pendule, confondu ce pauvre Firmin et ouvert mon coffre. Je n'en attendais pas moins de vous.
+
+Ne cherchez pas mon corps dans les douves, ni ma silhouette sur un quai de gare. Je suis bien vivant, et le colis aussi. Il est en lieu sûr, entre des mains qui vous veulent du bien.
+
+Il vous manque un dernier mot. Je l'ai écrit dans cette lettre même, avec l'encre que les notaires réservent aux secrets qu'on ne doit pas lire à l'œil nu. Prenez votre loupe, et lisez lentement.
+
+Votre dévoué,
+Maître Lucien Ravel`;
+const PANGRAM = `\n\nP.-S. : Portez ce vieux whisky au juge blond qui fume.`;
+function buildLetter() {
+  const target = [...norm(W[2])]; let text = LETTER_BASE; const marks = new Set(); let pos = -1;
+  const plain = () => [...text].map(c => norm(c) || " ");
+  const find = (p, L, from) => { for (let i = Math.max(from, 0); i < p.length; i++) if (p[i] === L) return i; return -1; };
+  target.forEach((L, i) => {
+    let p = plain(); const pref = Math.max(pos + 1, Math.floor((i + 0.5) * p.length / (target.length + 1)));
+    let f = find(p, L, pref); if (f < 0) f = find(p, L, pos + 1);
+    while (f < 0) { text += PANGRAM; p = plain(); f = find(p, L, pos + 1); }
+    marks.add(f); pos = f;
+  });
+  const chars = [...text];
+  return { base: chars.join(""), lens: chars.map((c, i) => marks.has(i) ? `<span class="mk">${c}</span>` : c).join("") };
+}
+function openLetter() {
+  document.querySelectorAll(".safe button").forEach(b => b.disabled = true);
+  const L = buildLetter();
+  document.getElementById("letterZone").innerHTML = `<div class="detail fade">
+  <p>Dans le coffre : pas de colis. Une enveloppe cachetée de cire rouge, et une loupe de laiton.</p>
+  <p class="kicker">🔎 Passez la loupe sur la lettre (souris ou doigt)</p>
+  <div class="letter-wrap" id="lw"><pre class="letter-layer">${L.base}</pre><pre class="letter-layer lens-layer" id="lens">${L.lens}</pre><div class="ring" id="ring"></div></div>
+  ${answerBox(2)}${hintBlock("s3b")}</div>`;
+  const lw = document.getElementById("lw"), lens = document.getElementById("lens"), ring = document.getElementById("ring");
+  const move = e => { const r = lw.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    lens.style.clipPath = `circle(70px at ${x}px ${y}px)`; ring.style.display = "block"; ring.style.left = x + "px"; ring.style.top = y + "px"; };
+  lw.addEventListener("pointermove", move); lw.addEventListener("pointerdown", move);
+  lw.addEventListener("pointerleave", () => { lens.style.clipPath = "circle(0 at 0 0)"; ring.style.display = "none"; });
+}
+
+/* ---------------- DÉNOUEMENT ---------------- */
+const WIN = [
+  () => check("ans0", "fb0", 0, () => { const d = document.getElementById("detail");
+    d.insertAdjacentHTML("beforeend", `<p class="feedback good">Premier mot consigné : « ${W[0]} ». Des voix montent du salon…</p>
+    <button class="btn" onclick="scene2()">Descendre au salon ▸</button>`); document.getElementById("go0").disabled = true; }),
+  () => {},
+  () => check("ans2", "fb2", 2, () => { document.getElementById("go2").disabled = true; addClue("Mot III découvert à l'encre rouge."); finale(); }),
+];
+function finale() {
+  show(`<div class="kicker">Dénouement</div><h2>Tout le monde au salon</h2>
+  <p>Comme dans tout bon roman, vous réunissez les suspects devant la cheminée. La comtesse, le neveu, la cuisinière, Firmin…
+  et, sortant de derrière un paravent, <strong>Maître Ravel en personne</strong>, parfaitement vivant.</p>
+  <p>Une dernière question avant de clore le dossier : <strong>qui a organisé la disparition du colis ?</strong></p>
+  <div class="row">
+    <button class="btn" onclick="culprit(0)">Maître Ravel, seul</button>
+    <button class="btn" onclick="culprit(1)">Firmin, le majordome</button>
+    <button class="btn" onclick="culprit(2)">Tous, ensemble</button></div>
+  <div class="feedback" id="fbC"></div>`);
+}
+function culprit(i) {
+  const fb = document.getElementById("fbC");
+  if (i === 0) { fb.className = "feedback bad"; fb.textContent = "Ravel sourit : « Seul ? Et qui aurait gravé la pendule, et gardé les lettres ? »"; return; }
+  if (i === 1) { fb.className = "feedback bad"; fb.textContent = "Firmin n'a fait qu'obéir. Il n'a même pas compris les lettres qu'il gardait…"; return; }
+  reveal();
+}
+function reveal() {
+  const s = Math.floor((Date.now() - state.start) / 1000);
+  show(`<div class="reveal"><div class="stamp" style="top:auto;bottom:26px">Affaire classée</div>
+  <div class="kicker">Comme dans un certain train pour Istanbul…</div>
+  <h2 style="margin-top:14px">Ils étaient tous complices</h2>
+  <p>Personne n'a disparu. Personne n'a rien volé. Tout le monde a menti, un peu, pour la meilleure raison qui soit :
+  vous préparer une surprise. Le colis n'a jamais quitté les mains de ceux qui vous aiment.</p>
+  <p>Les trois mots de Maître Ravel révèlent le thème de votre cadeau :</p>
+  ${W.map((w, i) => `<div class="big" style="animation-delay:${0.6 + i * 1.1}s">${w}</div>`).join("")}
+  <p class="big" style="font-size:26px;color:var(--ink);animation-delay:4.2s">🎂 Joyeux anniversaire ! 🎂</p>
+  <p class="kicker" style="opacity:0;animation:fade 1s 4.8s forwards">Enquête résolue en ${Math.floor(s / 60)} min ${s % 60} s</p>
+  <button class="btn ghost" onclick="location.reload()">Rejouer</button></div>`);
+}
+
+updateCarnet();
+intro();
+</script>
+</body>
+</html>

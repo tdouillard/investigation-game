@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050403">
+<title>Neige rouge sur Kerdaniel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <svg id="scene" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid meet" aria-label="Pièce du manoir"></svg>
+  <div class="overlay amb"></div><div class="overlay vig"></div>
+  <div class="room" id="rname"></div>
+  <button class="btn gear" title="Réglages" aria-label="Réglages" onclick="openSettings()">⚙</button>
+  <button class="btn mapb" title="Plan" aria-label="Plan du manoir" onclick="openMap()">🗺</button>
+  <button class="btn famb" title="Les habitants du manoir" aria-label="Les habitants du manoir" onclick="showCast()">👪</button>
+  <div class="inv" id="inv"></div>
+  <button class="btn noteb" title="Carnet" aria-label="Carnet d'enquête" onclick="openNotes()">📓</button>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal" id="modal"><div class="card" id="card" role="dialog"></div></div>
+  <div id="title" class="title" role="dialog" aria-label="Introduction"></div>
+  <div id="safe"></div>
+</div>
+<div class="rotate">📱↻<br>Tournez votre téléphone</div>
+<div class="caption">Neige rouge sur Kerdaniel · 🗺 change de pièce · touchez les objets</div>
+<script src="engine.js"></script>
+<script src="story.js"></script>
+<script src="state.js"></script>
+<script src="rooms/salon.js"></script>
+<script src="rooms/bureau.js"></script>
+<script src="rooms/cuisine.js"></script>
+<script src="rooms/cave.js"></script>
+<script src="audio.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
