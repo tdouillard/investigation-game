@@ -65,7 +65,7 @@
     { t: "dots", cx: 3.5, cy: .5, pts: [[3.71, 1.3, .07, "#ff5a10", 2.6]], cls: "ember", if: "!got_ticket_l" },
   ];
 
-  // ----- guéridon: cup, book, candle; coffret + charlotte for the finale -----
+  // ----- pedestal table: cup, book, candle; casket + charlotte for the finale -----
   const stripes = [];
   for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, c = Math.cos(a), s = Math.sin(a); stripes.push({ t: "line", n: [c, s], a: [6.0 + c * .28, 6.18 + s * .28, .8], b: [6.0 + c * .28, 6.18 + s * .28, 1.1], c: "#c9a46a", w: 1.6, if: "finale" }); }
   const tableParts = [
