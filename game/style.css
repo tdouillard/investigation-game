@@ -72,6 +72,8 @@ button{font-family:inherit}
 .btn{position:absolute;display:grid;place-items:center;width:var(--btn);height:var(--btn);color:var(--ui);background:#0006;border:1px solid #f3ead833;border-radius:50%;cursor:pointer;filter:drop-shadow(0 2px 3px #000);font-size:calc(var(--btn) * .5);padding:0;line-height:1}
 .btn:active{background:#d9b35a55}
 .gear{left:calc(8px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top))}
+.btn .ico{width:calc(var(--btn) * .5);height:calc(var(--btn) * .5);flex:none}
+.card h4 .ico{width:1em;height:1em;vertical-align:-.15em;margin-right:.35em}
 .fsb{left:calc(8px + env(safe-area-inset-left))}
 .mapb{left:calc(8px + env(safe-area-inset-left));top:calc(16px + var(--btn) + env(safe-area-inset-top))}
 .noteb{left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -173,13 +175,21 @@ input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
 /* map */
-.map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:.6em}
-.cell{border:2px solid var(--ink)!important;background:#fff6!important;color:var(--ink)!important;padding:12px!important;min-height:64px!important;text-align:center;font:clamp(16px,1.4cqmax,20px) var(--type)!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cell small{font-size:.7em;opacity:.8}
-.cell.here{background:var(--ink)!important;color:var(--paper)!important}
-.cell.off{opacity:.5}
-.cell.star{box-shadow:0 0 0 3px var(--gold),0 0 18px var(--gold);background:#fff3c8!important}
-.cell.blank{border:0!important;background:none!important}
+/* house plan of the manor (SVG, see openMap in ui.js) */
+.mapwrap{margin-top:.6em}
+.mapsvg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.mapsvg .rm{cursor:pointer;outline:none}
+.mapsvg .rm rect{fill:#fff8;stroke:#2a2219;stroke-width:1.5}
+.mapsvg .rm:hover rect,.mapsvg .rm:focus-visible rect{fill:#fff}
+.mapsvg .rm.basement rect{fill:#e2d6b8;stroke-dasharray:5 4}
+.mapsvg .rm.here rect{fill:#2a2219}
+.mapsvg .rm.star rect{stroke:#d9b35a;stroke-width:3.5}
+.mapsvg .rm.off{opacity:.5}
+.mapsvg .rm text{font-family:var(--type);font-size:14px;fill:#2a2219;pointer-events:none}
+.mapsvg .rm .sub{font-size:10px;opacity:.85}
+.mapsvg .rm.here text{fill:#ece2cb}
+.mapsvg .walls{fill:none;stroke:#2a2219;stroke-width:5;pointer-events:none}
+.mapsvg .compass{font-family:var(--type);font-size:11px;fill:#2a2219;opacity:.7}
 
 /* settings */
 .settings .opt{display:block;width:100%;text-align:left;margin:.4em 0;background:#2a2219}

@@ -89,11 +89,13 @@ function openItem(id) {
 
 // ---------------- cards ----------------
 const card = () => $("card");
+// Floor-plan icon (outer walls, an inner partition with a doorway), drawn in the current text colour.
+const PLAN_ICON = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></svg>`;
 function showCard(o) {
   const btns = (o.enter ? `<button class="primary" onclick="travel('${o.enter}')">${T("Entrer")}</button>` : "")
     + (o.notebook ? `<button onclick="openNotes()">${T("📓 Carnet")}</button>` : "") + (o.buttons || "") + `<button onclick="closeM()">${T("Fermer")}</button>`;
   card().className = "card " + (o.cls || "");
-  card().innerHTML = `${o.title ? `<h4>${T(o.title)}</h4>` : ""}${o.icon ? `<div class="big">${o.icon}</div>` : ""}${o.text ? `<div class="txt">${T(o.text)}</div>` : ""}${o.body || ""}`
+  card().innerHTML = `${o.title ? `<h4>${o.lead || ""}${T(o.title)}</h4>` : ""}${o.icon ? `<div class="big">${o.icon}</div>` : ""}${o.text ? `<div class="txt">${T(o.text)}</div>` : ""}${o.body || ""}`
     + (o.msgs || []).map(m => `<p class="msg">${T(m)}</p>`).join("") + (o.hint ? hintBlock(o.hint) : "") + (o.foot || "") + `<div class="btns">${o.noButtons ? "" : btns}</div>`;
   $("modal").classList.add("on"); card().scrollTop = 0;
   const b = card().querySelector(".btns button"); if (b && !o.noFocus) b.focus({ preventScroll: true });
@@ -171,20 +173,35 @@ function checkWord(i) {
   if (all) {
     setFlag("solved"); save(); AUDIO.chime(7);
     if (G.cur === "salon") { closeM(); setTimeout(() => { if (G.cur === "salon" && !flag("finale")) travel("salon"); }, 2600); return; }
-    setTimeout(() => toast(T("📐 ✦ Tout le monde vous attend au salon."), 4500), 6200);
+    setTimeout(() => toast(T("🏠 ✦ Tout le monde vous attend au salon."), 4500), 6200);
   }
   openNotes();
 }
 document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches(".card input")) setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "smooth" }), 300); });
 
 // ---------------- map ----------------
+// House plan of the manor, as the spec lays it out: the study is north of the living room,
+// the kitchen is east of it, and the cellar is under the kitchen (a basement, drawn dashed).
 function openMap() {
-  const cell = (k, label) => {
-    if (!k) return `<div class="cell blank"></div>`;
-    const r = ROOMS[k], locked = r.lock && !flag(r.lock), star = k === "salon" && flag("solved") && !flag("finale");
-    return `<button class="cell${k === G.cur ? " here" : ""}${locked ? " off" : ""}${star ? " star" : ""}" onclick="travel('${k}')">${label}${locked ? " 🔒" : ""}${star ? " ✦" : ""}${k === G.cur ? `<small>${T("vous êtes ici")}</small>` : ""}</button>`;
+  const room = (k, x, y, w, h, label, sub, extra = "") => {
+    const r = ROOMS[k], locked = r.lock && !flag(r.lock), here = k === G.cur, star = k === "salon" && flag("solved") && !flag("finale");
+    const cx = x + w / 2, cy = y + h / 2 - (sub ? 6 : 0);
+    return `<g class="rm${extra}${here ? " here" : ""}${locked ? " off" : ""}${star ? " star" : ""}" role="button" tabindex="0" onclick="travel('${k}')" onkeydown="if(event.key==='Enter')travel('${k}')">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}"/>
+      <text x="${cx}" y="${cy}" text-anchor="middle">${label}${locked ? " 🔒" : ""}${star ? " ✦" : ""}</text>
+      ${sub ? `<text class="sub" x="${cx}" y="${cy + 14}" text-anchor="middle">${sub}</text>` : ""}
+      ${here ? `<text class="sub" x="${cx}" y="${y + h - 9}" text-anchor="middle">${T("vous êtes ici")}</text>` : ""}
+    </g>`;
   };
-  showCard({ title: "📐 Plan du manoir", cls: "mapcard", text: "Touchez une pièce pour vous y rendre.", body: `<div class="map">${cell("bureau", T("Bureau"))}${cell()}${cell("salon", T("Salon"))}${cell("cuisine", T("Cuisine"))}${cell()}${cell("cave", `${T("Cave")} <small>${T("(sous-sol)")}</small>`)}</div>`, noFocus: true });
+  const plan = `<svg class="mapsvg" viewBox="0 0 300 280" role="img" aria-label="${T("Plan du manoir")}">
+    ${room("bureau", 60, 20, 110, 80, T("Bureau"))}
+    ${room("salon", 60, 100, 110, 100, T("Salon"))}
+    ${room("cuisine", 170, 100, 110, 100, T("Cuisine"))}
+    ${room("cave", 170, 200, 110, 70, T("Cave"), T("(sous-sol)"), " basement")}
+    <path class="walls" d="M60 20H170V100H280V200H60Z"/>
+    <text class="compass" x="292" y="16" text-anchor="end">N ↑</text>
+  </svg>`;
+  showCard({ title: "Plan du manoir", lead: PLAN_ICON, cls: "mapcard", text: "Touchez une pièce pour vous y rendre.", body: `<div class="mapwrap">${plan}</div>`, noFocus: true });
 }
 
 // ---------------- settings ----------------
@@ -194,7 +211,6 @@ function openSettings() {
     body: `${langRow()}<button class="opt" onclick="toggleAudio('music')">${T(G.music ? "🎷 Musique jazz : activée" : "🎷 Musique jazz : désactivée")}</button>
       <label class="vol${G.music ? "" : " off"}">${T("🔈 Volume de la musique")} <output id="volout">${G.vol}</output>
         <input type="range" min="0" max="100" step="5" value="${G.vol}" ${G.music ? "" : "disabled"} oninput="setMusicVol(this.value)" aria-label="${T("🔈 Volume de la musique")}"></label>
-      <button class="opt" onclick="toggleAudio('sfx')">${T(G.sfx ? "🔊 Bruits de la maison : activés" : "🔇 Bruits de la maison : désactivés")}</button>
       <button class="opt" onclick="showTitle()">${T("📜 Revoir l'introduction")}</button>
       ${flag("finale") ? `<button class="opt" onclick="showReveal()">${T("✦ Revoir le dénouement")}</button>` : ""}
       <button class="opt danger" id="rst" onclick="restart(this)">${T("↺ Recommencer l'enquête")}</button>`,
@@ -228,7 +244,7 @@ function applyStatic() {
   $("fsb").hidden = !document.fullscreenEnabled;
   $("title").setAttribute("aria-label", T("Introduction"));
   $("rotatet").textContent = T("Tournez votre téléphone");
-  $("caption").textContent = T("Neige rouge sur Kerdaniel · 📐 change de pièce · touchez les objets");
+  $("caption").textContent = T("Neige rouge sur Kerdaniel · 🏠 change de pièce · touchez les objets");
 }
 function restart(b) {
   if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = T("Effacer toute la progression ? Touchez encore pour confirmer."); return; }

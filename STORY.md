@@ -98,7 +98,7 @@ Running joke: Firmin is the obvious suspect ("c'est toujours le majordome"), and
 
 ## 3.3 Rooms
 
-Map (📐): `Salon` · `Bureau 🔒` · `Cuisine` · `Cave 🔒`. Bureau is north of the Salon, Cuisine east of the Salon, Cave under the Cuisine.
+Map (🏠): `Salon` · `Bureau 🔒` · `Cuisine` · `Cave 🔒`. Bureau is north of the Salon, Cuisine east of the Salon, Cave under the Cuisine.
 
 ### Room 1: Le Salon
 **Mood:** a Christmas salon, warm and lived-in, where everything is ready for a party and nobody is there.
@@ -333,7 +333,7 @@ Right answer toasts: I « Premier mot consigné. » · II « Deuxième mot consi
 9. **Inventory:** tap ✉️ → decoder; set it to **7** (from step 2) → « LE PREMIER MOT EST DECORATION » → type it in Mot I. ★ **WORD 1: DÉCORATION**
 10. **Bureau:** tap `chair` → 3 notes: Annick « seule », Arthur « avec Annick, jamais sorti, écharpe rouge ».
 11. **Bureau:** tap `coatrack` → note « Ravel est encore dans la maison. »
-12. **Bureau → Salon → Cuisine** (door on the Salon's E wall, or 📐).
+12. **Bureau → Salon → Cuisine** (door on the Salon's E wall, or 🏠).
 13. **Cuisine:** tap `back_door` → note « Quelqu'un est sorti… puis rentré. »
 14. **Cuisine:** tap `prints` → note « Traces de bottes de neige : jusqu'à la cave. »
 15. **Cuisine:** tap `table` → item 📜 **Billet d'Annick**.
@@ -342,7 +342,7 @@ Right answer toasts: I « Premier mot consigné. » · II « Deuxième mot consi
 18. **Cuisine → Cave:** tap `door_cave` with the key → opens (key leaves the inventory).
 19. **Cave:** tap `boots` → item 🎫 right half → merges with the left half (step 3) into 🎟️ **Ticket reconstitué**.
 20. **Inventory:** tap 🎟️ → « MARCHÉ DE NOËL … 19 h 05 »; Arthur lied (step 10 vs steps 14 and 19) → type in Mot III. ★ **WORD 3: MARCHÉ DE NOËL**
-21. The salon clock chimes (sound + toast). The 📐 marks the Salon with ✦. **Salon:** finale.
+21. The salon clock chimes (sound + toast). The 🏠 marks the Salon with ✦. **Salon:** finale.
 
 **Dependency check:** step 9 needs step 2 (before) and step 8 (before). Step 16 needs 15. Step 17 needs 15. Step 18 needs 17. Step 20 needs 3 and 19. Step 7 needs 6. No step needs anything found later. The Cuisine is open from the start, so steps 13–17 can happen before the Bureau; every order works.
 
@@ -417,13 +417,13 @@ Shown from a 💡 button on the relevant card or in the notebook, one at a time.
 - **State changes after use:**
   - `tree`: gold bauble shown half-open and dull after the key is taken.
   - `fireplace`: paper scrap and ember dot removed after pickup.
-  - `door_bureau`, `door_cave`: drawn as a dark opening (door panel swung in) once unlocked; the 🔒 disappears from the 📐.
+  - `door_bureau`, `door_cave`: drawn as a dark opening (door panel swung in) once unlocked; the 🔒 disappears from the 🏠.
   - `desk`: telegram removed. `table`: note removed (flour jar stays). `boots`: rolled paper removed.
   - `shelf_mould`: mould moved 0.3 tiles east and lying on its side after the key is taken.
   - `oil_lamp`: brief flash (glow radius ×1.5 for ~0.5 s) when the note is used on it.
   - Keys leave the inventory once their door is opened. The two ticket halves merge into one slot.
 - **Item-on-object use:** select an inventory slot (gold border, as in the mockup), then tap the target. Doors may also open automatically if the right key is held (simpler on a phone); the oil lamp should accept the tap **only** with 📜 selected, so reading the note against the light feels like a discovery.
 - **Visibility:** every clue sits on the N or W wall or on the floor, so it is visible in the default view. The only S/E items are `door_bureau`'s return door (Bureau, S wall) and `door_cuisine` (Salon, E wall), both reachable by their floor arrows. Use the mockup's ghosting for side objects.
-- **Ending trigger:** when Mot III is accepted, play a clock chime (7 strokes is a nice touch), show the toast, and mark the Salon on the 📐. Entering the Salon then applies the finale changes and opens the reveal.
+- **Ending trigger:** when Mot III is accepted, play a clock chime (7 strokes is a nice touch), show the toast, and mark the Salon on the 🏠. Entering the Salon then applies the finale changes and opens the reveal.
 - **Date:** the story is set on 15 December 2026 (the real birthday). The date appears in the setting, the intro card, the receipt (truth step 6), the narrative (hearth and boots), the fireplace card, and both ticket items.
 - **Wording to keep gender-neutral:** the player is always addressed as « vous » and « détective », with no past participles agreeing with the player.

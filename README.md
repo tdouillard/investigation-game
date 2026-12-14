@@ -10,11 +10,15 @@ An isometric detective game for phones, tablets and desktops. Written in plain H
 
 ![Living room](screenshots/living-room.jpeg)
 
-*The living room. Touch objects to examine them, turn the room with the arrows, and use the map (📐) to change rooms.*
+*The living room. Touch objects to examine them, turn the room with the arrows, and use the floor plan button to change rooms.*
+
+![Manor plan](screenshots/map.jpeg)
+
+*The floor plan of Kerdaniel Manor. Touch a room to go there; locked rooms show a 🔒.*
 
 ![Settings menu](screenshots/settings.jpeg)
 
-*The ⚙ settings: language, jazz music with a volume slider, house sounds, and replay or restart.*
+*The ⚙ settings: language, jazz music with a volume slider, and replay or restart.*
 
 ## Devices
 
@@ -23,10 +27,10 @@ An isometric detective game for phones, tablets and desktops. Written in plain H
 
 ## Features
 
-- **Investigation in four rooms:** living room, study, kitchen and cellar, with objects to examine, items to combine and clues to piece together.
+- **Investigation in four rooms:** living room, study, kitchen and cellar, laid out as in the manor's floor plan. Examine objects, combine items and piece the clues together.
 - **Three languages:** French (default), English and German, selectable on the title screen or in the ⚙ settings. The choice is saved with the game progress.
-- **Generated audio, no audio files:** a small jazz combo (switched to a brighter style for the finale) plus optional room ambience. Both are synthesised with the Web Audio API.
-- **Settings:** jazz music on/off, a music volume slider, optional house sounds, replay of the introduction and outcome, and restart.
+- **Generated audio, no audio files:** a small jazz combo (switched to a brighter style for the finale) and a clock chime. Both are synthesised with the Web Audio API.
+- **Settings:** jazz music on/off, a music volume slider, replay of the introduction and outcome, and restart.
 - **Saved progress** in the browser's local storage.
 
 ## Languages
@@ -66,7 +70,7 @@ game/                 the game itself (this folder is published)
   story.js            story texts and room logic
   state.js            saved state (inventory, notes, flags, settings)
   ui.js               interface: cards, map, notebook, settings
-  audio.js            generated jazz, room ambience and clock chime
+  audio.js            generated jazz and clock chime
   i18n.js, lang-*.js  translations
 scripts/              checks (translations)
 screenshots/          screenshots used in this README

@@ -7,7 +7,7 @@ let SEL = null; // id of the selected inventory item (not saved)
 
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) { /* private mode: play without saving */ } }
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); if (s && s.flags) { G = Object.assign(fresh(), s); if (s.sound && s.sfx === undefined) G.sfx = true; delete G.sound; } } catch (e) { G = fresh(); }
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); if (s && s.flags) { G = Object.assign(fresh(), s); G.sfx = false; delete G.sound; } } catch (e) { G = fresh(); }
   LANG = LANGS[G.lang] ? G.lang : "fr";
 }
 function resetGame() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } const lang = G.lang; G = fresh(); G.lang = lang; SEL = null; }

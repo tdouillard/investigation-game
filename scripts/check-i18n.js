@@ -29,13 +29,13 @@ Object.entries(ROOMS).forEach(([k, r]) => {
 });
 // strings that only exist inside ui.js / index.html / state.js
 ["Pièce du manoir", "Réglages", "Plan du manoir", "Les habitants du manoir", "Carnet d'enquête", "Carnet", "Tournez votre téléphone",
-  "Neige rouge sur Kerdaniel · 📐 change de pièce · touchez les objets", "Famille Guillard · Manoir de Kerdaniel · 15 décembre", "Votre mission",
+  "Neige rouge sur Kerdaniel · 🏠 change de pièce · touchez les objets", "Famille Guillard · Manoir de Kerdaniel · 15 décembre", "Votre mission",
   "<b>+ {i} {n}</b> ajouté à l'inventaire.", "Les deux bords déchirés s'emboîtent : <b>{i} {n}</b>.",
   "📓 Noté dans le carnet.", "✍️ {w} : à inscrire dans le carnet.", "Emplacement vide", "Objet reposé.", "✋ Objet en main : touchez un élément du décor pour l'utiliser.",
   "Entrer", "📓 Carnet", "Fermer", "Indice", "Un autre indice", "✉️ Télégramme chiffré", "Reculer de :", "moins", "plus", "Ticket reconstitué.", "📓 Carnet d'enquête",
-  "Valider", "🔒 Il vous manque encore un indice.", "Notes", "Rien pour l'instant.", "📐 ✦ Tout le monde vous attend au salon.", "📐 Plan du manoir",
+  "Valider", "🔒 Il vous manque encore un indice.", "Notes", "Rien pour l'instant.", "🏠 ✦ Tout le monde vous attend au salon.",
   "Touchez une pièce pour vous y rendre.", "Bureau", "Salon", "Cuisine", "Cave", "(sous-sol)", "vous êtes ici", "⚙ Réglages", "🎷 Musique jazz : activée", "🎷 Musique jazz : désactivée",
-  "🔊 Bruits de la maison : activés", "🔇 Bruits de la maison : désactivés", "📜 Revoir l'introduction", "✦ Revoir le dénouement", "↺ Recommencer l'enquête",
+  "📜 Revoir l'introduction", "✦ Revoir le dénouement", "↺ Recommencer l'enquête",
   "Effacer toute la progression ? Touchez encore pour confirmer.", "🔒 Fermé à clé.", "👪 Les habitants du manoir", "Arriver au manoir", "Commencer l'enquête", "Reprendre l'enquête",
   "Dénouement", "Ouvrir le coffret", "Les trois mots de Thomas", "Regarder le salon", "👪 Qui a fait quoi ?", "Langue"].forEach(s => add(s, "ui"));
 
