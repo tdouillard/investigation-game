@@ -109,6 +109,8 @@ const AUDIO = (() => {
       mus.n++; mus.next += B;
     }
   }
+  // Target loudness of the music bus: base level × style level × the player's volume slider (G.vol, 0–100).
+  const musicLevel = style => .55 * (G.vol / 100) * STYLES[style].vol;
   function music(on, style) {
     if (!on) {
       if (mus) { const m = mus; clearInterval(m.timer); m.gain.gain.setTargetAtTime(0, ctx.currentTime, .4); setTimeout(() => m.gain.disconnect(), 2500); mus = null; }
@@ -119,28 +121,34 @@ const AUDIO = (() => {
     if (mus) { if (mus.style !== style) { mus.style = style; mus.n = Math.ceil(mus.n / 4) * 4; } return; }
     noise = noise || make(1, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }, false);
     if (!verb) { verb = ctx.createConvolver(); verb.buffer = impulse(); const w = ctx.createGain(); w.gain.value = .35; verb.connect(w); w.connect(out); }
-    const g = ctx.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(.55 * STYLES[style].vol, ctx.currentTime, 1.2);
+    const g = ctx.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(musicLevel(style), ctx.currentTime, 1.2);
     g.connect(out); g.connect(verb);
     mus = { gain: g, style, n: 0, next: ctx.currentTime + .15, plan: null };
     mus.timer = setInterval(tick, 40); tick();
   }
-  function duck(sec) { if (!mus) return; const g = mus.gain.gain, t = ctx.currentTime, v = .55 * STYLES[mus.style].vol; g.cancelScheduledValues(t); g.setTargetAtTime(v * .25, t, .3); g.setTargetAtTime(v, t + sec, 1.5); }
+  function duck(sec) { if (!mus) return; const g = mus.gain.gain, t = ctx.currentTime, v = musicLevel(mus.style); g.cancelScheduledValues(t); g.setTargetAtTime(v * .25, t, .3); g.setTargetAtTime(v, t + sec, 1.5); }
+  // Called by the volume slider: remember the value and apply it to the music right away (no re-render, so dragging stays smooth).
+  function setMusicVolume(p) {
+    G.vol = Math.max(0, Math.min(100, Number(p)));
+    if (mus) { const g = mus.gain.gain; g.cancelScheduledValues(ctx.currentTime); g.setTargetAtTime(musicLevel(mus.style), ctx.currentTime, .05); }
+  }
 
   // ======================= room sounds =======================
   const brown = (d, n, k = .02) => { let v = 0; for (let i = 0; i < n; i++) { v = (v + k * (Math.random() * 2 - 1)) / (1 + k); d[i] = v * 3.5; } };
   const GEN = {
-    crackle: () => make(4, (d, sr, n) => { brown(d, n); for (let i = 0; i < n; i++) d[i] *= .35; let t = 0; while (t < n) { t += Math.floor(sr * (.03 + Math.random() * .25)); const a = .2 + Math.random() * .6, L = Math.floor(sr * (.002 + Math.random() * .01)); for (let j = 0; j < L && t + j < n; j++) d[t + j] += a * (Math.random() * 2 - 1) * (1 - j / L); } }),
+    crackle: () => make(4, (d, sr, n) => { brown(d, n, .05); for (let i = 0; i < n; i++) d[i] *= .25; let t = 0; while (t < n) { t += Math.floor(sr * (.15 + Math.random() * .6)); const a = .05 + Math.random() * .12, L = Math.floor(sr * (.002 + Math.random() * .006)); for (let j = 0; j < L && t + j < n; j++) d[t + j] += a * (Math.random() * 2 - 1) * (1 - j / L); } }),
     wind: () => make(8, (d, sr, n) => { brown(d, n, .01); for (let i = 0; i < n; i++) d[i] *= .55 + .45 * Math.sin(i / n * Math.PI * 2 * 2) * Math.sin(i / n * Math.PI * 2); }),
     draught: () => make(6, (d, sr, n) => { let a = 0, b = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a = a * .9 + w * .1; b = w - a; d[i] = b * .5 * (.6 + .4 * Math.sin(i / n * Math.PI * 2 * 3)); } }),
     drip: () => make(5.5, (d, sr, n) => { [1.2, 4.1].forEach(t0 => { const s = Math.floor(t0 * sr); let ph = 0; for (let j = 0; j < sr * .12; j++) { const f = 1400 - 700 * j / (sr * .12); ph += 2 * Math.PI * f / sr; d[s + j] += Math.sin(ph) * Math.exp(-j / (sr * .03)) * .8; } }); }),
     hum: () => make(2, (d, sr, n) => { for (let i = 0; i < n; i++) d[i] = .5 * Math.sin(2 * Math.PI * 100 * i / sr) + .3 * Math.sin(2 * Math.PI * 50 * i / sr); }),
     tick: () => make(3, (d, sr, n) => { [.4, 1.3, 1.9, 2.6].forEach(t0 => { const s = Math.floor(t0 * sr); for (let j = 0; j < sr * .008; j++) d[s + j] += (Math.random() * 2 - 1) * (1 - j / (sr * .008)) * .7; }); }),
   };
+  // Levels are deliberately low: room sounds sit under the music and should only be felt, not heard.
   const SETS = {
-    salon: [["crackle", .25], ["wind", .06]],
-    bureau: [["hum", .012], ["wind", .05]],
-    cuisine: [["draught", .04], ["drip", .2], ["tick", .1]],
-    cave: [["drip", .25], ["wind", .05]],
+    salon: [["crackle", .06], ["wind", .012]],
+    bureau: [["wind", .010]],
+    cuisine: [["draught", .008], ["drip", .05]],
+    cave: [["drip", .05], ["wind", .010]],
   };
   function stopRoom() { layers.forEach(l => { try { l.g.gain.setTargetAtTime(0, ctx.currentTime, .3); l.s.stop(ctx.currentTime + 1.5); } catch (e) { } }); layers = []; }
   function room(name) {
@@ -173,5 +181,5 @@ const AUDIO = (() => {
   // Apply the player's settings: music style follows the story (noir → finale), room sounds follow the room.
   function sync() { music(G.music, flag("finale") ? "fete" : "noir"); room(G.cur); }
   document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (G.music || G.sfx) ctx.resume(); });
-  return { room, chime, ensure, music, sync, stop: () => { if (ctx) { stopRoom(); music(false); } } };
+  return { room, chime, ensure, music, sync, setMusicVolume, stop: () => { if (ctx) { stopRoom(); music(false); } } };
 })();

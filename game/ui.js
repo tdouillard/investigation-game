@@ -192,6 +192,8 @@ function openSettings() {
   showCard({
     title: "⚙ Réglages", cls: "settings", noFocus: true,
     body: `${langRow()}<button class="opt" onclick="toggleAudio('music')">${T(G.music ? "🎷 Musique jazz : activée" : "🎷 Musique jazz : désactivée")}</button>
+      <label class="vol${G.music ? "" : " off"}">${T("🔈 Volume de la musique")} <output id="volout">${G.vol}</output>
+        <input type="range" min="0" max="100" step="5" value="${G.vol}" ${G.music ? "" : "disabled"} oninput="setMusicVol(this.value)" aria-label="${T("🔈 Volume de la musique")}"></label>
       <button class="opt" onclick="toggleAudio('sfx')">${T(G.sfx ? "🔊 Bruits de la maison : activés" : "🔇 Bruits de la maison : désactivés")}</button>
       <button class="opt" onclick="showTitle()">${T("📜 Revoir l'introduction")}</button>
       ${flag("finale") ? `<button class="opt" onclick="showReveal()">${T("✦ Revoir le dénouement")}</button>` : ""}
@@ -199,6 +201,7 @@ function openSettings() {
   });
 }
 function toggleAudio(k) { G[k] = !G[k]; save(); AUDIO.sync(); openSettings(); }
+function setMusicVol(p) { AUDIO.setMusicVolume(p); $("volout").textContent = G.vol; save(); }
 // ---------------- language ----------------
 // Language picker, shown in the settings menu and on the title screen.
 function langRow() {

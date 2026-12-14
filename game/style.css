@@ -180,6 +180,10 @@ input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
 /* settings */
 .settings .opt{display:block;width:100%;text-align:left;margin:.4em 0;background:#2a2219}
 .settings .opt.danger{background:#7a1a14}
+.settings .vol{display:flex;flex-direction:column;gap:.3em;margin:.4em 0;padding:.3em 0;font:clamp(14px,1.2cqmax,17px) var(--serif);color:#e9dfc8}
+.settings .vol input{width:100%;min-height:44px;accent-color:#d9b35a;cursor:pointer}
+.settings .vol.off{opacity:.5}
+.settings .vol input:disabled{cursor:not-allowed}
 
 /* title screen (before the intro card) */
 .title{position:absolute;inset:0;z-index:8;display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#e9dfc8;

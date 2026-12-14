@@ -1,7 +1,7 @@
 // state.js — inventory, notes, flags, words, hints, save/load.
 "use strict";
 const SAVE_KEY = "kerdaniel-enquete-v1";
-const fresh = () => ({ inv: [], notes: [], flags: {}, words: [false, false, false], hints: {}, cur: "salon", rot: 0, music: false, sfx: false, lang: "fr", t0: Date.now() });
+const fresh = () => ({ inv: [], notes: [], flags: {}, words: [false, false, false], hints: {}, cur: "salon", rot: 0, music: false, vol: 100, sfx: false, lang: "fr", t0: Date.now() });
 let G = fresh();
 let SEL = null; // id of the selected inventory item (not saved)
 
