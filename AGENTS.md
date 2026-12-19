@@ -16,6 +16,7 @@
 - `STORY.md` is the story and room spec; it predates the character renaming (the game uses the Guillard family).
 
 ## Conventions
+- Default branch is `dev`: branch from `dev`, open PRs into `dev` (there is no `main`).
 - Conventional Commits, one topic per PR.
 - No new dependency without a reason in the PR.
 - Code, comments, docs and commit messages in English. Only player-facing texts are translated.
