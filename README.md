@@ -1,5 +1,7 @@
 # Red Snow on Kerdaniel (*Neige rouge sur Kerdaniel*)
 
+[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://hub.tdouillard.fr/)
+
 An isometric detective game for phones, tablets and desktops. Written in plain HTML, CSS and JavaScript: no build step, no dependencies, no network calls.
 
 **Play it:** https://enquete.tdouillard.fr
