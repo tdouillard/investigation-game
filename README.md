@@ -5,7 +5,7 @@
 
 <!-- hub: kind=game icon=search en="Detective game in an isometric manor" fr="Jeu d’enquête dans un manoir en isométrique" de="Detektivspiel in einem isometrischen Herrenhaus" -->
 
-An isometric detective game for phones, tablets and desktops, in French, English and German. Written in plain HTML, CSS and JavaScript: no build step, no dependencies, no network calls.
+An isometric detective game for phones, tablets and desktops, in French, English and German. Written in plain HTML, CSS and JavaScript: no build step, no dependencies, no network calls except one anonymous page-view count (Stats: no cookies, no IP stored).
 
 **Live:** https://enquete.tdouillard.fr
 

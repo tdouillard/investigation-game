@@ -25,7 +25,7 @@
 ## Don't
 - Don't remove the Hub badge from the README: it lists the repo on the Hub.
 - Don't commit secrets.
-- Don't add audio files, external requests or a build step: the game is self-contained.
+- Don't add audio files, external requests or a build step: the game is self-contained. The one exception is the anonymous Stats page-view beacon (`https://stats.tdouillard.fr/s.js` in `game/index.html`): don't add any other.
 - Don't delete `game/CNAME`.
 
 ## Verification
