@@ -93,6 +93,7 @@ game/                 the game itself (this folder is published)
 scripts/              checks (translations)
 screenshots/          screenshots used in this README
 STORY.md              story and room specification
+CHANGELOG.md          versions and the changes players can notice
 ```
 
 [STORY.md](STORY.md) holds the story and room specification: the case, the clues, the progression, room layouts and the finale. It was written before the characters were renamed: the game now features the Guillard family (Thomas, Clarisse, Maxence, Mathieu, Étienne), while STORY.md still uses the original names.

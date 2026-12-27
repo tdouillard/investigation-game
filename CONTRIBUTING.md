@@ -17,7 +17,7 @@
    npx http-server -p 8765 -a 127.0.0.1 -c-1   # then open http://127.0.0.1:8765/game/
    ```
 
-5. Commit with [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`).
+5. Commit with [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`). A change players can notice also adds its version at the top of [CHANGELOG.md](CHANGELOG.md) (feature = minor, fix = patch); CI checks the format and the order.
 6. Open a PR against `dev` with a short description, and a screenshot for UI changes. Merging into `dev` deploys the game to https://enquete.tdouillard.fr.
 
 ## Translations

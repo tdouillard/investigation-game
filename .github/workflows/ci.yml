@@ -1,0 +1,17 @@
+# Checks CHANGELOG.md: format, order and the version at the top (see AGENTS.md).
+name: CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tdouillard/hub/.github/actions/changelog@dev
